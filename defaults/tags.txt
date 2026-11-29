@@ -1,0 +1,37 @@
+# NewsDesk tags. One tag per line:   TAG = word, word, a phrase
+# A headline gets the tag when one of the words is in its title as a whole word.
+#   A word in lower case matches in any case: gold = Gold = GOLD.
+#   A word with capitals matches as written or in all capitals: Fed = Fed or FED, not "fed up".
+# Pairs written EURUSD or EUR/USD get both currencies.
+# The order here is the order of the Market list.
+# The tag ! marks a headline as important: red, a sound, and a pop-up if Pop-ups is ticked.
+# The tag - hides a headline (junk pages some feeds carry).
+# Feeds can add tags of their own (feeds.txt, 4th column). After editing, click Reload on the Sources tab.
+
+USD = USD, dollar, dollars, greenback, Fed, FOMC, Treasury, Treasuries, U.S., US, nonfarm, payrolls, NFP, jobless claims, PCE, ISM
+EUR = EUR, euro, euros, ECB, eurozone, euro zone, euro area, Bund, Bunds, Germany, German, France, French, Italy, Italian, Spain, Spanish
+GBP = GBP, sterling, pound, Cable, BoE, BOE, Bank of England, UK, U.K., Britain, British, gilt, gilts
+JPY = JPY, yen, BoJ, BOJ, Bank of Japan, Japan, Japanese, JGB, JGBs
+CHF = CHF, Swissie, SNB, Swiss, Switzerland
+AUD = AUD, Aussie, RBA, Reserve Bank of Australia, Australia, Australian
+NZD = NZD, Kiwi, RBNZ, New Zealand
+CAD = CAD, Loonie, loonie, BoC, BOC, Bank of Canada, Canada, Canadian
+CNY = CNY, CNH, yuan, renminbi, PBOC, PBoC, China, Chinese
+SGD = SGD, Singapore, MAS
+MXN = MXN, peso, pesos, Banxico, Mexico, Mexican
+XAU = XAU, gold, bullion
+XAG = XAG, silver
+OIL = oil, crude, WTI, Brent, OPEC, OPEC+, barrel, barrels, gasoline, distillates, refinery, Hormuz
+US500 = S&P, S&P 500, SPX, Wall Street
+NAS100 = Nasdaq, NDX
+US30 = Dow, Dow Jones, DJIA
+US2000 = Russell 2000, small caps, small-cap
+GER40 = DAX
+UK100 = FTSE
+JP225 = Nikkei, Topix
+AUS200 = ASX
+DATA = Actual, vs, consensus
+
+- = Stock Price & Latest News, Profile and Biography, Live Gold Price, Live Silver Price
+
+! = BREAKING, Breaking, urgent, rate decision, rate cut, rate cuts, rate hike, rate hikes, cuts rates, raises rates, hikes rates, holds rates, leaves rates, keeps rates, policy rate, Bank Rate, OCR, FOMC statement, monetary policy decision, monetary policy decisions, monetary policy statement, statement on monetary policy, monetary policy assessment, emergency, intervention, intervene, intervenes, intervened, unexpectedly, unexpected, surprise, ceasefire, invasion, invades, missile, missiles, airstrike, airstrikes, sanctions, tariff, tariffs, default, downgrade, downgrades

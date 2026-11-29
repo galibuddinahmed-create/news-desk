@@ -1,0 +1,49 @@
+# NewsDesk feeds. One feed per line:
+#   name | kind | every (seconds) | tags added to every headline | address
+# Kinds: Fast, Wire, Markets, Commodities, CB (central banks), Research,
+#        Calendar (ForexFactory's week file only).
+# A line starting with # is off. After editing, click Reload on the Sources tab.
+# Be polite: 60 s is the fastest worth asking for (30 s is the floor, the calendar's is 15 min).
+# Personal use only: these are the publishers' free feeds, not for passing on.
+
+# Fast headlines
+investingLive       | Fast | 60  |     | https://investinglive.com/feed/news
+# FinancialJuice answers "too many requests" (HTTP 429) when read every minute: 3 minutes is safe
+FinancialJuice      | Fast | 180 |     | https://www.financialjuice.com/feed.ashx?xy=rss
+FXStreet            | Fast | 120 |     | https://www.fxstreet.com/rss/news
+Investing FX        | Fast | 300 |     | https://www.investing.com/rss/news_1.rss
+
+# Reuters and Bloomberg headlines through Google News: free, but minutes behind the wire
+# (Reuters without its sports and lifestyle pages; Bloomberg articles only, not its profile pages)
+Reuters             | Wire | 300 |     | https://news.google.com/rss/search?q=site:reuters.com+(forex+OR+currencies+OR+dollar+OR+yen+OR+euro+OR+sterling+OR+gold+OR+silver+OR+oil+OR+stocks+OR+Fed+OR+ECB)+-site:reuters.com/sports+-site:reuters.com/lifestyle+when:1d&hl=en-US&gl=US&ceid=US:en
+Bloomberg           | Wire | 300 |     | https://news.google.com/rss/search?q=site:bloomberg.com/news/articles+(forex+OR+currencies+OR+dollar+OR+yen+OR+euro+OR+gold+OR+oil+OR+stocks+OR+Fed+OR+ECB)+when:1d&hl=en-US&gl=US&ceid=US:en
+
+# Indices and the economy
+CNBC Markets        | Markets | 300 |  | https://www.cnbc.com/id/15839069/device/rss/rss.html
+CNBC Economy        | Markets | 600 |  | https://www.cnbc.com/id/20910258/device/rss/rss.html
+MarketWatch         | Markets | 600 |  | https://feeds.content.dowjones.io/public/rss/mw_bulletins
+
+# Metals and oil
+Investing Commodities | Commodities | 300 |     | https://www.investing.com/rss/news_11.rss
+Kitco               | Commodities | 900 |     | https://news.google.com/rss/search?q=site:kitco.com+when:2d&hl=en-US&gl=US&ceid=US:en
+OilPrice            | Commodities | 600 | OIL | https://oilprice.com/rss/main
+# EIA               | Commodities | 1800 | OIL | https://www.eia.gov/rss/press_rss.xml
+
+# Central banks (their own sites: statements, minutes, speeches)
+Fed                 | CB | 300 | USD | https://www.federalreserve.gov/feeds/press_all.xml
+Fed speeches        | CB | 600 | USD | https://www.federalreserve.gov/feeds/speeches.xml
+ECB                 | CB | 300 | EUR | https://www.ecb.europa.eu/rss/press.html
+Bank of England     | CB | 300 | GBP | https://www.bankofengland.co.uk/rss/news
+Bank of Japan       | CB | 600 | JPY | https://www.boj.or.jp/en/rss/whatsnew.xml
+SNB                 | CB | 600 | CHF | https://www.snb.ch/public/en/rss/news
+Bank of Canada      | CB | 600 | CAD | https://www.bankofcanada.ca/content_type/press-releases/feed/
+RBNZ                | CB | 600 | NZD | https://www.rbnz.govt.nz/feeds/news
+# The RBA turns feed readers away (HTTP 403); investingLive and FinancialJuice report its decisions.
+# RBA               | CB | 600 | AUD | https://www.rba.gov.au/rss/rss-cb-media-releases.xml
+
+# Research
+ING THINK           | Research | 900 |  | https://think.ing.com/rss/
+# FXStreet analysis | Research | 900 |  | https://www.fxstreet.com/rss/analysis
+
+# This week's calendar. ForexFactory asks readers not to fetch it often: keep it hourly.
+ForexFactory        | Calendar | 3600 | | https://nfs.faireconomy.media/ff_calendar_thisweek.json
