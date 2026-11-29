@@ -7,14 +7,21 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Net;
+using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
 using System.Windows.Forms;
 
+[assembly: AssemblyTitle("NewsDesk")]
+[assembly: AssemblyProduct("NewsDesk")]
+[assembly: AssemblyDescription("Free FX, metals, index and oil news in one window")]
+[assembly: AssemblyInformationalVersion(Program.Version)]
+[assembly: AssemblyFileVersion(Program.Version + ".0.0")]
+
 static class Program
 {
-   public const string Version = "1.00";
+   public const string Version = "1.01";
 
    [DllImport("user32.dll")]
    static extern bool SetProcessDPIAware();
@@ -46,7 +53,9 @@ static class Program
          };
          // --shot <folder>: opens normally, captures each tab after 25 s to shot_<n>.png, closes (for testing)
          string shots = args.Length == 2 && args[0] == "--shot" ? args[1] : null;
-         try { Application.Run(new MainForm(shots)); }
+         // /minimized: started with Windows (the installer's "start when Windows starts")
+         bool minimized = Array.IndexOf(args, "/minimized") >= 0;
+         try { Application.Run(new MainForm(shots, minimized)); }
          catch (Exception ex) { MessageBox.Show(ex.ToString(), "NewsDesk", MessageBoxButtons.OK, MessageBoxIcon.Error); }
       }
    }

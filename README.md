@@ -1,13 +1,32 @@
 # NewsDesk
 
-Free FX, metals, index and oil news in one Windows window. It reads the free feeds of the
-sites below every 1 to 15 minutes, merges them into one list with duplicates removed, tags each
-headline with the markets it mentions (USD, XAU, US500, OIL ...), and shows this week's
-economic calendar with countdowns.
+Free FX, metals, index and oil news in one place: a Windows app and an Android app (built for a
+POCO F6 Pro). Both read the free feeds below every 1 to 15 minutes and merge them into one list
+with duplicates removed. They tag each headline with the markets it mentions (USD, XAU, US500,
+OIL ...) and show this week's economic calendar with countdowns.
 
 It is not a Bloomberg or Reuters terminal: the fast feeds are seconds to a minute behind
 the wires, the Reuters and Bloomberg headlines come through Google News minutes later,
 and there are no "sources say" exclusives.
+
+## Installing
+
+**Windows**: run `NewsDesk-Setup.exe`.
+- **Where it goes:** your account only (no admin) in `%LOCALAPPDATA%\Programs\NewsDesk`, with Start menu and desktop shortcuts. There's an option to start with Windows, minimised.
+- **Updating:** run a newer setup. It closes NewsDesk, replaces it and keeps your lists and headlines.
+- **Removing:** Settings > Apps > NewsDesk > Uninstall.
+
+**Android** (`NewsDesk.apk`, Android 8 or later):
+1. Open the APK on the phone and allow your browser or file manager to install apps when it asks.
+2. Open NewsDesk and allow notifications.
+3. On HyperOS (POCO / Xiaomi), go to NewsDesk's **Settings** tab and set:
+   - **Battery** to No restrictions.
+   - **Autostart** on.
+
+   Without these, HyperOS stops the background checks and the calendar alarms after a restart.
+4. Optional: **Live mode** keeps checking every minute with NewsDesk closed, and shows a small silent notification while it runs. Lock NewsDesk in Recents so clearing them doesn't stop it.
+
+Updates install over the old app, keeping its headlines and settings, because every APK is signed with the same key.
 
 ## Sources (all free)
 
@@ -27,9 +46,9 @@ Not included:
 - **The RBA's own feed**: it turns feed readers away (HTTP 403). investingLive and FinancialJuice report RBA decisions.
 - **Audio squawks**: FinancialJuice's and Newsquawk's are paid.
 
-## Using it
+## Using it on Windows
 
-Run `bin\NewsDesk.exe`. Its icon sits by the clock, and right-clicking the icon gives Exit.
+Its icon sits by the clock, and right-clicking the icon gives Exit.
 
 - **Headlines**:
   - **The list:** newest first, in your PC's time zone. **Bold** means new in the last 30 minutes and not clicked yet; **red** means important; **blue** means a central bank's own release.
@@ -43,7 +62,23 @@ Run `bin\NewsDesk.exe`. Its icon sits by the clock, and right-clicking the icon 
   - **Check all now** reads every feed at once (or press F5).
 - **Keys:** F5 checks all feeds now, Ctrl+F jumps to the search box, Esc clears it.
 
-## Your files (`%APPDATA%\NewsDesk`)
+## Using it on the phone
+
+The tabs are News, Calendar, Sources and Settings, with the same colours as on Windows. The phone version is tuned for the POCO F6 Pro: a pure-black background for the OLED screen, and the screen's 120 Hz mode while NewsDesk is open.
+
+- **News**:
+  - **Filters:** chips for Important, a market, and each kind of source. The search button sits at the top.
+  - **Reading:** tap a headline for its story, Open article and Share.
+  - **Refreshing:** pull down to check now. A "new" button appears when headlines arrive above where you're reading.
+- **Calendar**: grouped by day, with countdowns and filters for impact, currency and past events. The bell turns the 5-minute warning on or off. The warning is an exact alarm, so it fires on time even with the phone asleep, and its notification counts down to the event.
+- **Sources**: each feed's state, with a switch to turn a feed off.
+- **Settings**: notifications for important headlines (on) or every headline (off), the calendar warning, live mode, HyperOS's notification, battery and autostart settings, and pure black.
+
+In the background the phone checks every 15 minutes, Android's minimum (every minute in live mode). It alerts only for headlines from the last 30 minutes.
+
+## Your files
+
+**Windows** (`%APPDATA%\NewsDesk`):
 
 | File | What |
 |---|---|
@@ -56,23 +91,43 @@ Run `bin\NewsDesk.exe`. Its icon sits by the clock, and right-clicking the icon 
 They are written from `defaults\` on the first run. Later changes to `defaults\` reach an
 existing install only through **Restore defaults**.
 
+**Phone**: the app's own storage. The lists are `defaults\` as they were when the APK was built,
+so a change to them reaches the phone with the next APK.
+
 ## Building
+
+**Windows**:
 
 ```
 powershell -ExecutionPolicy Bypass -File .\build.ps1
 powershell -ExecutionPolicy Bypass -File .\build.ps1 -Check
 ```
 
-`build.ps1` compiles `src\*.cs` with the `csc.exe` that ships with Windows (.NET Framework 4),
-so nothing needs installing, and the C# has to stay C# 5. `-Check` then reads every feed once
-and writes `bin\check.txt`: each feed's status, item count, newest time, sample headlines with
-their tags, and a tag test. Close NewsDesk before building, since Windows locks a running exe.
+- **Compiler:** `build.ps1` uses the `csc.exe` that ships with Windows (.NET Framework 4), so nothing needs installing, and the C# has to stay C# 5.
+- **Output:** `bin\NewsDesk.ico`, `bin\NewsDesk.exe` and `bin\NewsDesk-Setup.exe`, with the app inside the setup.
+- **`-Check`:** reads every feed once and writes `bin\check.txt` (each feed's status and samples, plus a tag test).
+- **Before building:** close a NewsDesk that runs from `bin\`.
+
+**Android**:
+
+```
+powershell -ExecutionPolicy Bypass -File .\build-android.ps1
+powershell -ExecutionPolicy Bypass -File .\build-android.ps1 -Live
+powershell -ExecutionPolicy Bypass -File .\build-android.ps1 -Install
+```
+
+- **Tools:** in `%USERPROFILE%\Android`: Temurin JDK 17, the Android SDK (platform 35, build-tools 35, platform-tools) and Gradle 8.11.1. Use command-line tools 19.0 for `sdkmanager`: version 23's hands over to an `android.exe` that needs a missing DLL here.
+- **Output:** the unit tests run, then `bin\NewsDesk.apk` (release, minified, signed).
+- **`-Live`:** the tests also read the real feeds through the Kotlin reader, into `android\app\build\feed-check.txt`.
+- **`-Install`:** installs the APK on a phone connected by USB with USB debugging on.
+- **Signing key:** made on the first build as `%USERPROFILE%\Android\newsdesk-release.jks`, with its password in `newsdesk-signing.properties` next to it, both outside the repo. **Keep both** (back them up): Android installs an update only if it is signed with the same key.
 
 ## Being polite
 
 These are the publishers' free feeds, so use them for yourself only and don't pass them on.
-NewsDesk identifies itself as `NewsDesk/<version>`. It sends `If-None-Match` / `If-Modified-Since`
-so unchanged feeds cost nothing, accepts gzip, and backs off after an error (longer each time,
-and as long as the site's `Retry-After` asks). FinancialJuice answers "too many requests" when
-read every minute, so it is read every 3; ForexFactory asks for few reads, so the calendar is
-read hourly.
+NewsDesk identifies itself as `NewsDesk/<version>` (`NewsDesk-Android/<version>` on the phone). It sends
+`If-None-Match` / `If-Modified-Since` so unchanged feeds cost nothing, accepts gzip, and backs off
+after an error (longer each time, and as long as the site's `Retry-After` asks).
+
+- **FinancialJuice:** answers "too many requests" when read every minute, so it is read every 3 minutes. With the PC and the phone both running on one connection, that's two reads every 3 minutes. If FinancialJuice starts failing on the Sources tab, turn it off on one of them.
+- **ForexFactory:** asks for few reads, so the calendar is read hourly.

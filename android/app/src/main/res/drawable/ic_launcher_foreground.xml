@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The white N of the Windows icon, inside the adaptive icon's 66 dp safe zone -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M37,74 L37,34 L46.5,34 L62,58.5 L62,34 L71,34 L71,74 L61.5,74 L46,49.5 L46,74 Z" />
+</vector>

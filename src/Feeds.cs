@@ -158,9 +158,10 @@ static class FeedReader
             string src = OneLine(Clean(Text(n, "source")));
             if (src != "")
             {
-               it.Source = src;
                if (it.Title.EndsWith(" - " + src, StringComparison.OrdinalIgnoreCase))
                   it.Title = it.Title.Substring(0, it.Title.Length - src.Length - 3).TrimEnd();
+               // "Bloomberg.com" and "Bloomberg" are the same publisher
+               it.Source = string.Equals(src, f.Name + ".com", StringComparison.OrdinalIgnoreCase) ? f.Name : src;
             }
             it.Summary = "";
          }

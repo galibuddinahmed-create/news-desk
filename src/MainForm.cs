@@ -80,7 +80,7 @@ class MainForm : Form
 
    readonly string shots;             // --shot folder (testing), or null
 
-   public MainForm(string shots)
+   public MainForm(string shots, bool minimized)
    {
       this.shots = shots;
       Text = "NewsDesk";
@@ -89,7 +89,7 @@ class MainForm : Form
       // the screen's DPI (the form's own CreateGraphics would make its window too early)
       using (Graphics g = Graphics.FromHwnd(IntPtr.Zero)) k = g.DpiX / 96f;
       KeyPreview = true;
-      Icon = MakeIcon(S(32));
+      Icon = AppIcon(S(32));
       fBold = new Font(Font, FontStyle.Bold);
       fTitle = new Font("Segoe UI", 12f, FontStyle.Bold);
       fMeta = new Font("Segoe UI", 9f);
@@ -115,7 +115,7 @@ class MainForm : Form
       Controls.Add(tabs);
       Controls.Add(status);
 
-      tray.Icon = MakeIcon(SystemInformation.SmallIconSize.Width);
+      tray.Icon = AppIcon(SystemInformation.SmallIconSize.Width);
       tray.Text = "NewsDesk";
       tray.Visible = true;
       tray.DoubleClick += delegate { ShowWindow(); };
@@ -132,6 +132,7 @@ class MainForm : Form
       tray.ContextMenu = menu;
 
       PlaceWindow();
+      if (minimized) WindowState = FormWindowState.Minimized;
       hiddenKinds.UnionWith(Config.SplitList(set.Get("kinds_off", "")));
       LoadConfig();
       LoadItems();
@@ -419,6 +420,18 @@ class MainForm : Form
       if (p.Length == 4 && int.TryParse(p[0], out x) && int.TryParse(p[1], out y) && int.TryParse(p[2], out w) && int.TryParse(p[3], out h))
          return new Rectangle(x, y, w, h);
       return Rectangle.Empty;
+   }
+
+   // the icon build.ps1 drew (embedded as NewsDesk.ico), at the size asked for
+   static Icon AppIcon(int size)
+   {
+      try
+      {
+         using (Stream s = System.Reflection.Assembly.GetExecutingAssembly().GetManifestResourceStream("NewsDesk.ico"))
+            if (s != null) return new Icon(s, new Size(size, size));
+      }
+      catch (Exception) { }
+      return MakeIcon(size);
    }
 
    static Icon MakeIcon(int size)
